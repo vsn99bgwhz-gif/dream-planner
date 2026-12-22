@@ -1,0 +1,10 @@
+{
+  "name": "Dream Planner",
+  "short_name": "Dream Planner",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f1ee",
+  "theme_color": "#ead7d2",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]
+}

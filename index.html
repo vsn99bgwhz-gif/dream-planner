@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ead7d2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dream Planner">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Dream Planner</title>
+  <style>
+    :root{--bg:#f7f1ee;--card:#fffdfb;--pink:#ead7d2;--ink:#554b49;--muted:#9a8985;--line:#eee3df}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{padding:28px 20px 16px} h1{font-size:27px;margin:0 0 5px;font-weight:650} .sub{color:var(--muted);font-size:13px}
+    nav{display:flex;gap:8px;padding:0 16px 14px;overflow:auto} nav button{border:0;border-radius:20px;padding:10px 14px;background:#eee4e0;color:var(--ink);white-space:nowrap} nav button.active{background:#d9bdb7}
+    main{padding:0 16px 32px;max-width:680px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 13px;box-shadow:0 5px 18px #80665a0a}
+    h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.event{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.event:first-of-type{border-top:0}.time{color:#a27f78;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .pill{display:inline-block;background:#f2e7e3;border-radius:12px;padding:5px 9px;font-size:12px;margin:3px 4px 3px 0}
+    input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffdfa;color:var(--ink);font:inherit;margin:5px 0} textarea{min-height:84px}
+    .task{display:flex;align-items:center;gap:9px;padding:8px 0}.task input{width:auto;margin:0}.hidden{display:none}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+  </style>
+</head>
+<body>
+<header><h1>Dream Planner ✦</h1><div class="sub">Твой день — спокойно и красиво</div></header>
+<nav>
+  <button class="active" data-tab="today">Сегодня</button>
+  <button data-tab="schedule">Расписание</button>
+  <button data-tab="things">Мои вещи</button>
+  <button data-tab="profile">Профиль</button>
+</nav>
+<main>
+  <section id="today">
+    <div class="card"><h2>Привет! 💗</h2><div class="muted">Пусть сегодня всё получится по плану.</div></div>
+    <div class="card"><h2>Ближайшие занятия</h2><div class="event"><span>Танцы</span><span class="time">19:00–21:00</span></div><div class="event"><span>Вокал</span><span class="time">17:00–18:30 · вторник</span></div><div class="muted">Расписание можно будет дополнить и изменить.</div></div>
+    <div class="card"><h2>Домашние задания</h2><div id="tasks"></div><input id="taskInput" placeholder="Добавить задание"><button id="addTask">＋ Добавить</button></div>
+    <div class="card"><h2>Заметка дня</h2><textarea id="note" placeholder="Запиши, что важно..."></textarea></div>
+  </section>
+  <section id="schedule" class="hidden">
+    <div class="card"><h2>Школьное расписание</h2><div class="muted">Понедельник — пятница</div>
+      <p><b>ПН</b> <span class="pill">08:00–14:20 · 8 уроков</span></p>
+      <p><b>ВТ</b> <span class="pill">08:00–14:30 · 7 уроков</span></p>
+      <p><b>СР</b> <span class="pill">08:00–13:40 · 6 уроков</span></p>
+      <p><b>ЧТ</b> <span class="pill">08:00–14:20 · 7 уроков</span></p>
+      <p><b>ПТ</b> <span class="pill">08:00–14:30 · 7 уроков</span></p>
+      <div class="muted">Полный список предметов, кабинетов и перемен добавим в следующих версиях.</div>
+    </div>
+    <div class="card"><h2>Кружки и тренировки</h2>
+      <div class="event"><span>ПН · Танцы</span><span class="time">19:00–21:00</span></div>
+      <div class="event"><span>ВТ · Вокал</span><span class="time">17:00–18:30</span></div>
+      <div class="event"><span>СР · Народные танцы</span><span class="time">14:40–15:40</span></div>
+      <div class="event"><span>СР · Музыкальная школа</span><span class="time">17:20–18:00</span></div>
+      <div class="event"><span>СР · Тренировка</span><span class="time">19:00–21:00</span></div>
+      <div class="event"><span>ЧТ · Вокал</span><span class="time">17:00–18:30</span></div>
+      <div class="event"><span>ЧТ · Танцы</span><span class="time">19:00–20:00</span></div>
+      <div class="event"><span>ПТ · Классика</span><span class="time">16:00–17:30</span></div>
+    </div>
+  </section>
+  <section id="things" class="hidden">
+    <div class="card"><h2>Классика · пятница</h2><div class="task"><input type="checkbox">Купальник</div><div class="task"><input type="checkbox">Колготки бежевые (телесные)</div><div class="task"><input type="checkbox">Балетки бежевые</div><div class="task"><input type="checkbox">Юбка</div><div class="task"><input type="checkbox">Дулька со шпильками</div><div class="task"><input type="checkbox">Вода</div></div>
+    <div class="card"><h2>Народные танцы · среда</h2><div class="task"><input type="checkbox">Купальник</div><div class="task"><input type="checkbox">Колготки бежевые (телесные)</div><div class="task"><input type="checkbox">Народные туфли на каблуке</div><div class="task"><input type="checkbox">Юбка</div><div class="task"><input type="checkbox">Дулька со шпильками</div><div class="task"><input type="checkbox">Вода</div></div>
+    <div class="card"><h2>Обычные тренировки</h2><div class="task"><input type="checkbox">Кроссовки</div><div class="task"><input type="checkbox">Чешки</div><div class="task"><input type="checkbox">Полупальцы (иногда)</div><div class="task"><input type="checkbox">Вода</div></div>
+    <div class="card"><h2>Музыкальная школа</h2><div class="task"><input type="checkbox">Тетрадь</div><div class="task"><input type="checkbox">Ручка</div></div>
+    <div class="card"><h2>Вокал</h2><div class="muted">Ничего брать не нужно.</div></div>
+  </section>
+  <section id="profile" class="hidden"><div class="card"><h2>Мой профиль</h2><p class="muted">Dream Planner · Rose Beige Minimal</p><span class="pill">Milk</span><span class="pill">Pink</span><span class="pill">Graphite</span><span class="pill">Rose Beige</span><p class="muted">Это стартовая версия. Календарь, редактирование событий, резервное копирование и дополнительные функции ещё предстоит добавить.</p></div></section>
+</main>
+<footer>Dream Planner · первая PWA-версия</footer>
+<script>
+  const tabs=[...document.querySelectorAll('nav button')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));}));
+  const key='dreamPlannerTasks';
+  let tasks=JSON.parse(localStorage.getItem(key)||'[]');
+  const list=document.getElementById('tasks');
+  function render(){list.innerHTML='';tasks.forEach((t,i)=>{const row=document.createElement('label');row.className='task';const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;save()};const span=document.createElement('span');span.textContent=t.text;row.append(c,span);list.append(row)})}
+  function save(){localStorage.setItem(key,JSON.stringify(tasks));render()}
+  document.getElementById('addTask').onclick=()=>{const el=document.getElementById('taskInput');if(el.value.trim()){tasks.push({text:el.value.trim(),done:false});el.value='';save()}};
+  const note=document.getElementById('note');note.value=localStorage.getItem('dreamPlannerNote')||'';note.oninput=()=>localStorage.setItem('dreamPlannerNote',note.value);render();
+  if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
